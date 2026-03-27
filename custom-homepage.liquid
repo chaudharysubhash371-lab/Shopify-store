@@ -1,0 +1,145 @@
+{% stylesheet %}
+.hero {
+  background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c') center/cover no-repeat;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-family: 'Playfair Display', serif;
+}
+
+.hero p {
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.btn {
+  background: #B68D40;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  border: 1px solid #eee;
+  padding: 15px;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.value-props {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.value-box {
+  width: 250px;
+  margin: 10px;
+}
+
+.testimonial {
+  background: #f8f8f8;
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.cta {
+  background: #1E1E1E;
+  color: white;
+  padding: 50px;
+}
+{% endstylesheet %}
+
+<!-- HERO SECTION -->
+<div class="hero">
+  <div>
+    <h1>Transform Your Home Into a Positive Energy Space</h1>
+    <p>Discover Vastu-inspired decor for balance and harmony</p>
+    <a href="/collections/all" class="btn">Shop Now</a>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section">
+  <h2>Best Sellers</h2>
+  <div class="products">
+    {% for product in collections.frontpage.products limit: 4 %}
+      <div class="product-card">
+        <img src="{{ product.featured_image | img_url: 'medium' }}" width="100%">
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.price | money }}</p>
+        <a href="{{ product.url }}" class="btn">View Product</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- VALUE PROPOSITION -->
+<div class="section">
+  <div class="value-props">
+    <div class="value-box">
+      <h3>✔ Vastu Inspired</h3>
+      <p>Designed to bring positive energy</p>
+    </div>
+    <div class="value-box">
+      <h3>✔ Premium Quality</h3>
+      <p>Carefully curated materials</p>
+    </div>
+    <div class="value-box">
+      <h3>✔ Fast Delivery</h3>
+      <p>Quick & reliable shipping</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIFESTYLE SECTION -->
+<div class="section">
+  <h2>Balance Your Space</h2>
+  <p>Your environment shapes your energy. Create harmony with our products.</p>
+</div>
+
+<!-- TESTIMONIAL -->
+<div class="section testimonial">
+  <p>"My home feels so peaceful after buying from ZenAura!"</p>
+  <strong>- Priya S.</strong>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Bring Peace to Your Space Today</h2>
+  <a href="/collections/all" class="btn">Explore Collection</a>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Homepage",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Custom Homepage"
+    }
+  ]
+}
+{% endschema %}
